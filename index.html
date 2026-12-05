@@ -153,7 +153,7 @@ function figura(it,frio){
   const sh=CAM[it.s][1],pa=CAL[it.p][1],pe=PES[it.z][1],ci=CIN[it.c][1],re=REL[it.r][1],dob=it.voltas%4==1||it.voltas%4==2;
   const L='stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-linejoin="round"';
   const manga=dob?'M60 42 L36 104 L52 109 L66 80 Z M140 42 L164 104 L148 109 L134 80 Z':'M60 42 L30 138 L47 143 L66 80 Z M140 42 L170 138 L153 143 L134 80 Z';
-  const BR='<path d="M37.5 104 L31.5 142 L45 145 L52 109 Z M162.5 104 L168.5 142 L155 145 L148 109 Z"/><ellipse cx="38" cy="150" rx="7" ry="9"/><ellipse cx="162" cy="150" rx="7" ry="9"/>';
+  const BR='<path d="M37.5 104 L31.5 142 L45 145 L52 109 Z M162.5 104 L168.5 142 L155 145 L148 109 Z"/><path d="M31.5 141 Q29 152 32.5 160 Q38 166 43.5 161 Q47.5 153 45 144 Z M168.5 141 Q171 152 167.5 160 Q162 166 156.5 161 Q152.5 153 155 144 Z"/>';
   // antebraço + mão numa peça só: contorno embaixo (traço grosso) e preenchimento por cima, sem linha entre os dois
   const braco=dob?`<g fill="#d9a77f" stroke="rgba(0,0,0,.25)" stroke-width="2.4" stroke-linejoin="round">${BR}</g><g fill="#d9a77f">${BR}</g><path d="M35 102 L53 107 L51 113 L33 108 Z M165 102 L147 107 L149 113 L167 108 Z" fill="${sh}" ${L}/>`:'';
   let top='';
