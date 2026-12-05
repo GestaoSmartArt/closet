@@ -156,28 +156,28 @@ function figura(it,frio){
   const braco=dob?`<path d="M37.5 104 L31.5 142 L45 145 L52 109 Z M162.5 104 L168.5 142 L155 145 L148 109 Z" fill="#d9a77f" ${L}/><path d="M35 102 L53 107 L51 113 L33 108 Z M165 102 L147 107 L149 113 L167 108 Z" fill="${sh}" ${L}/>`:'';
   let top='';
   if(frio){const f=FRI[it.f];
-    top=f[2]=='b'?`<path d="M60 40 L86 30 L100 104 L100 152 L64 154 L64 80 L46 143 L28 138 Z M140 40 L114 30 L100 104 L100 152 L136 154 L136 80 L154 143 L172 138 Z" fill="${f[1]}" ${L}/><path d="M86 30 L92 62 L80 56 Z M114 30 L108 62 L120 56 Z" fill="rgba(255,255,255,.16)"/>`
-    :`<path d="M60 40 L86 32 L100 44 L114 32 L140 40 L172 138 L154 143 L136 80 L136 136 L64 136 L64 80 L46 143 L28 138 Z" fill="${f[1]}" ${L}/>`;}
+    top=f[2]=='b'?`<path d="M60 40 L86 30 L100 104 L100 152 L68 154 L68 84 L46 143 L28 138 Z M140 40 L114 30 L100 104 L100 152 L132 154 L132 84 L154 143 L172 138 Z" fill="${f[1]}" ${L}/><path d="M86 30 L92 62 L80 56 Z M114 30 L108 62 L120 56 Z" fill="rgba(255,255,255,.16)"/>`
+    :`<path d="M60 40 L86 32 L100 44 L114 32 L140 40 L172 138 L154 143 L131 86 L131 136 L69 136 L69 86 L46 143 L28 138 Z" fill="${f[1]}" ${L}/>`;}
   // manequim (04/12/2026): pele, cabelo curto com topete e barba no estilo Balbo (bigode solto + barba no queixo, sem costeletas); sem olhos, nariz, boca e orelhas
   const PELE='#d9a77f',PELO='#2b231e';
-  const pesc=`<path d="M90 12 L110 12 L111 38 L89 38 Z" fill="${PELE}" ${L}/><path d="M90 26 L110 26 L110 32 Q100 36 90 32 Z" fill="rgba(0,0,0,.08)"/>`;
+  const pesc=`<path d="M90 17 L110 17 L111 40 L89 40 Z" fill="${PELE}" ${L}/><path d="M90 30 L110 30 L110 35 Q100 39 90 35 Z" fill="rgba(0,0,0,.08)"/>`;
   const cab=`<path d="M79 -12 Q79 -37 100 -37 Q121 -37 121 -12 L119 5 Q116 20 100 22 Q84 20 81 5 Z" fill="${PELE}" ${L}/>
   <path d="M78 -8 Q74 -42 100 -44 Q128 -44 122 -8 L120 -18 Q113 -29 100 -28 Q87 -29 80 -18 Z" fill="${PELO}"/>
   <path d="M86 -36 Q97 -55 119 -41 Q106 -45 97 -35 Q92 -38 86 -36 Z" fill="${PELO}"/>
   <path d="M88 4 Q100 -2 112 4 Q107 7 100 5 Q93 7 88 4 Z" fill="${PELO}"/>
-  <path d="M86 9 Q92 12 100 11 Q108 12 114 9 Q116 15 111 19 Q105 23 100 23 Q95 23 89 19 Q84 15 86 9 Z" fill="${PELO}"/>
-  <path d="M95 9.5 Q100 8 105 9.5 Q100 12.5 95 9.5 Z" fill="${PELE}"/>`;
+  <path d="M89.5 5 Q89 10 91.5 14 M110.5 5 Q111 10 108.5 14" stroke="${PELO}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M91 12.5 Q100 15 109 12.5 Q110 18 105.5 20.5 Q100 22.5 94.5 20.5 Q90 18 91 12.5 Z" fill="${PELO}"/>`;
   const maos=frio&&FRI[it.f][2]=='b'?'<ellipse cx="36" cy="149" rx="7" ry="9" fill="'+PELE+'" '+L+'/><ellipse cx="164" cy="149" rx="7" ry="9" fill="'+PELE+'" '+L+'/>':'<ellipse cx="38" cy="150" rx="7" ry="9" fill="'+PELE+'" '+L+'/><ellipse cx="162" cy="150" rx="7" ry="9" fill="'+PELE+'" '+L+'/>';
-  return `<svg viewBox="0 -50 200 350" role="img" aria-label="Desenho do look">
+  return `<svg viewBox="0 -46 200 346" role="img" aria-label="Desenho do look">
   <ellipse cx="100" cy="288" rx="62" ry="7" fill="rgba(0,0,0,.10)"/>
   ${maos}${pesc}
-  <path d="M65 129 L135 129 L139 272 L108 272 L100 170 L92 272 L61 272 Z" fill="${pa}" ${L}/>
+  <path d="M69 129 L131 129 L139 272 L108 272 L100 170 L92 272 L61 272 Z" fill="${pa}" ${L}/>
   <rect x="54" y="268" width="40" height="15" rx="7" fill="${pe}" ${L}/><rect x="106" y="268" width="40" height="15" rx="7" fill="${pe}" ${L}/>
-  <path d="M60 40 L86 30 L100 40 L114 30 L140 40 L135 80 L136 131 L64 131 L65 80 Z" fill="${sh}" ${L}/>
+  <path d="M60 40 L86 30 L100 40 L114 30 L140 40 L131 86 L130 131 L70 131 L69 86 Z" fill="${sh}" ${L}/>
   <path d="${manga}" fill="${sh}" ${L}/>${braco}
   <path d="M86 30 L100 46 L91 54 Z M114 30 L100 46 L109 54 Z" fill="${sh}" ${L}/><path d="M86 30 L100 46 L91 54 Z" fill="rgba(255,255,255,.18)"/>
-  <rect x="64" y="124" width="72" height="8" fill="${ci}" ${L}/><rect x="95" y="123" width="10" height="10" rx="2" fill="#c9ccd0" ${L}/>
-  ${top}<g transform="translate(100 21) scale(.84) translate(-100 -21)">${cab}</g>
+  <rect x="69" y="124" width="62" height="8" fill="${ci}" ${L}/><rect x="95" y="123" width="10" height="10" rx="2" fill="#c9ccd0" ${L}/>
+  ${top}<g transform="translate(100 27) scale(.84) translate(-100 -21)">${cab}</g>
   <g transform="translate(${dob?160.5:161} ${dob?134:137}) rotate(-16)${dob?' scale(.7)':''}"><rect x="-8.5" y="-3" width="17" height="6" rx="2" fill="${re}" ${L}/><circle r="5.2" fill="#b9bec4" stroke="rgba(0,0,0,.35)" stroke-width=".9"/><circle r="3.9" fill="#fbfbf8"/><path d="M0 0 V-2.7 M0 0 L2 .9" stroke="#1d1d1f" stroke-width=".8" stroke-linecap="round"/><circle r=".6" fill="#1d1d1f"/></g>
   </svg>`;
 }
