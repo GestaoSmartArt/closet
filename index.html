@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d343b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Closet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<title>Closet do Professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo e pessoal, um provador que já separou a roupa do dia.
+   IDEA: a etiqueta de alfaiate presa no cabide: peça, cor, como usar.
+   PICTURE: o look desenhado nas cores reais das peças, grande, à esquerda.
+   COLOUR and TYPE: branco e petróleo (a camisa turquesa), as cores das roupas como amostras; Outfit + Inter.
+   LAYOUT: figura + etiqueta lado a lado, controles embaixo, próximos dias em lista. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11181a);--ink:light-dark(#13262b,#e8eef0);--mut:light-dark(#5b6b70,#9fb0b5);--pan:light-dark(#e9f0f1,#1a2528);--line:light-dark(#d5dfe1,#2a383c);--acc:light-dark(#1f5f6b,#7cc0cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
+/* topo compacto: título + números pequenos */
+.topo{background:linear-gradient(135deg,#0d343b,#1f5f6b 58%,#2b7782);color:#fff;flex:none}
+.topo .in{max-width:900px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px) 10px}
+.cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.marca{margin:0;font:600 12px Inter,sans-serif;letter-spacing:.02em;opacity:.75;width:100%}
+h1{font:700 clamp(20px,3.2vw,26px)/1.1 Outfit,sans-serif;margin:0}
+.sub{margin:0;color:rgba(255,255,255,.85);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.st{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 8px}
+.st b{display:block;font:700 18px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.st span{font-size:11px;line-height:1.25;opacity:.85;display:block}.st .ct{display:none}
+/* área principal: look + gavetas, tudo numa tela */
+.band{flex:1;min-height:0;width:100%;max-width:900px;margin:0 auto;padding:8px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.fig{position:relative;flex:1;min-height:150px;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,light-dark(#ffffff,#27383e),var(--pan) 72%);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;padding:58px 10px 40px;overflow:hidden}
+#fig{height:100%;display:flex;justify-content:center}
+#desenho{height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+.fig svg{height:100%;width:auto;max-width:100%;display:block}
+/* barra de navegação EM CIMA do look */
+.barra{position:absolute;top:8px;left:8px;right:8px;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;z-index:2}
+.barra button{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
+#ant{justify-self:start}#prox{justify-self:end}
+.cant{position:absolute;bottom:8px;left:10px;right:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;z-index:2}
+.tip{font-size:13px;line-height:1.3;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:10px;padding:4px 8px}
+.tip b{color:var(--acc)}
+.tip .k{display:none}
+button{font:600 15px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0d1416)}
+.cant button{min-height:34px;font-size:13px;padding:0 12px;flex:none}
+/* gavetas */
+.gavetas{flex:none;display:flex;flex-direction:column;gap:6px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;font:700 15px/1.2 Outfit,sans-serif;min-height:42px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;flex:none;margin-top:-4px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+summary small{font:400 13px Inter,sans-serif;color:var(--mut);margin-left:auto}
+.gav{max-height:min(36dvh,320px);overflow:auto;padding:0 14px 8px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.tr{min-height:34px;padding:0 12px;font-size:13px}
+.sw{width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.k{font-size:12px;color:var(--mut)}.v{font:600 15px/1.2 Outfit,sans-serif}
+#desf{margin:6px 0 2px;min-height:34px;font-size:13px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.lista li:last-child{border-bottom:0}
+.lista li.at{color:var(--acc);font-weight:600}
+.lista .d{font-weight:600;white-space:nowrap}.dots{display:flex;gap:4px}.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.gr{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.gr .k{font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow:inset 0 -5px 8px rgba(0,0,0,.12)}
+.nota{font-size:12px;color:var(--mut);margin:8px 0 2px}
+@media(max-width:700px){.st .lg{display:none}.st .ct{display:block}.st b{font-size:16px}.gr{grid-template-columns:minmax(0,1fr);gap:4px}.lista li{grid-template-columns:6.2em minmax(0,1fr)}.lista .dots{display:none}.barra button{padding:0 12px;font-size:14px}}
+@media(max-height:640px){.stats{display:none}}
+@media(prefers-reduced-motion:no-preference){.fig svg{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <div class="cab"><p class="marca">Closet do Professor</p><h1 id="tit">Look de hoje</h1><p class="sub" id="sub">Calculando…</p></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main class="band">
+  <div class="fig">
+    <div class="barra">
+      <button id="ant" aria-label="Dia de aula anterior">← Anterior</button>
+      <button id="hoje">Hoje</button>
+      <button id="prox" aria-label="Próximo dia de aula">Próximo →</button>
+    </div>
+    <div id="desenho"><span id="fig"></span></div>
+    <div class="cant"><div class="tip" id="tip"></div><button id="frio" aria-pressed="false">Está frio</button></div>
+  </div>
+  <div class="gavetas">
+    <details name="gav" id="gPecas"><summary>Peças do look <small>trocar</small></summary>
+      <div class="gav"><div class="tag" id="tag"></div><button id="desf" hidden>Desfazer trocas do dia</button></div></details>
+    <details name="gav"><summary>Próximos dias de aula</summary>
+      <div class="gav"><ul class="lista" id="lista"></ul></div></details>
+    <details name="gav"><summary id="gt">Seu guarda-roupa</summary>
+      <div class="gav"><div id="guarda"></div>
+      <p class="nota">Rodízio pensado para quem vê o senhor um dia por semana: cada turma só revê a mesma camisa depois de 5 semanas, e a cada volta muda o jeito de usar. Feriados não são pulados.</p></div></details>
+  </div>
+</main>
+<script>
+{
+// ---- roupas (cor real usada no desenho)
+const CAM=[['Azul turquesa escura','#1f5f6b'],['Azul intermediária','#4372a8'],['Azul clara','#a9c8e8'],['Cinza','#9a9ea3'],['Bege','#d9c7a7']];
+const CAL=[['Preta','#222426'],['Cinza','#6f7479'],['Bege','#c9b48e'],['Azul clara','#9dbcd9']];
+const PES=[['Tênis branco','#f2f2ef'],['Tênis preto','#1d1d1f'],['Tênis marrom','#7a4f2e'],['Sapato social marrom','#56341d']];
+const CIN=[['Preto','#1b1b1b'],['Marrom','#6b4226']];
+const REL=[['Pulseira de aço','#c3c7cc'],['Pulseira de couro marrom','#7a4f2e']];
+const FRI=[['Suéter cinza','#8c9095','s'],['Suéter preto','#262628','s'],['Suéter marsala','#7b2d3a','s'],['Blazer azul','#24406b','b'],['Blazer marrom','#6a4630','b'],['Blazer cinza','#6f7378','b'],['Blazer preto','#1c1c1e','b'],['Blazer social bege','#cdb894','b'],['Blusa de frio grossa marrom','#5e4030','s']];
+const DET=['Mangas abotoadas, camisa para dentro.','Mangas dobradas até o meio do antebraço.','Mangas dobradas e o primeiro botão aberto.','Mangas abotoadas e o primeiro botão aberto.'];
+// ---- combinações que não usar
+const okCC=(s,p)=>!(s==2&&p==3)&&!(s==4&&p==2)&&!(s==3&&p==1);
+const okCP=(p,z)=>z==0||(z==1?p!=2:p!=0);
+const okF=(f,s,p)=>!((f==0||f==5)&&s==3)&&!(f==7&&(s==4||p==2))&&!((f==4||f==8)&&p==0)&&!(f==2&&s==4);
+const cinto=(p,z)=>z>=2?1:z==1?0:(p<=1?0:1);
+// ---- agenda: dias de aula seg, qua, qui, sex, sáb a partir de 30/11/2026
+const AULA=[1,3,4,5,6],INI=new Date(2026,10,30);
+const dia0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+function plano(ate){
+  const out=[],visto={},ult=(w,c)=>visto[w+c];let k=0,ant=null;
+  for(let d=new Date(INI);d<=ate||out.length<1;d.setDate(d.getDate()+1)){
+    const w=d.getDay();if(!AULA.includes(w))continue;
+    const sem=Math.floor(k/5),s=(k+sem)%5,gap=c=>{const u=ult(w,c);return u==null?99:sem-u};
+    let best=null;
+    for(let p=0;p<4;p++)if(okCC(s,p))for(let z=0;z<4;z++)if(okCP(p,z)){
+      const sc=Math.min(gap('k'+s+p+z),60)*4+gap('p'+p)*3+gap('z'+z)*2+(ant&&ant.p!=p?2:0)+(ant&&ant.z!=z?1:0);
+      if(!best||sc>best.sc)best={p,z,sc};
+    }
+    let fb=null;
+    for(let f=0;f<FRI.length;f++)if(okF(f,s,best.p)){const sc=gap('f'+f)*2+(ant&&ant.f!=f?1:0);if(!fb||sc>fb.sc)fb={f,sc}}
+    const voltas=visto['n'+w+'c'+s]||0,antes=visto['d'+w+'c'+s]||null;
+    const c=cinto(best.p,best.z);
+    const it={data:new Date(d),k,s,p:best.p,z:best.z,c,r:c,f:fb.f,det:DET[voltas%DET.length],voltas,antes};
+    visto[w+'k'+s+best.p+best.z]=sem;visto[w+'p'+best.p]=sem;visto[w+'z'+best.z]=sem;visto[w+'f'+fb.f]=sem;visto['n'+w+'c'+s]=voltas+1;visto['d'+w+'c'+s]=new Date(d);
+    out.push(it);ant=it;k++;
+    if(out.length>3000)break;
+  }
+  return out;
+}
+// ---- desenho do look
+function figura(it,frio){
+  const sh=CAM[it.s][1],pa=CAL[it.p][1],pe=PES[it.z][1],ci=CIN[it.c][1],re=REL[it.r][1],dob=it.voltas%4==1||it.voltas%4==2;
+  const L='stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-linejoin="round"';
+  const manga=dob?'M60 42 L36 104 L52 109 L66 80 Z M140 42 L164 104 L148 109 L134 80 Z':'M60 42 L30 138 L47 143 L66 80 Z M140 42 L170 138 L153 143 L134 80 Z';
+  const braco=dob?`<path d="M36 104 L30 138 L47 143 L52 109 Z M164 104 L170 138 L153 143 L148 109 Z" fill="#d9a77f" ${L}/><path d="M35 102 L53 107 L51 113 L33 108 Z M165 102 L147 107 L149 113 L167 108 Z" fill="${sh}" ${L}/>`:'';
+  let top='';
+  if(frio){const f=FRI[it.f];
+    top=f[2]=='b'?`<path d="M60 40 L86 30 L100 104 L100 152 L64 154 L64 80 L46 143 L28 138 Z M140 40 L114 30 L100 104 L100 152 L136 154 L136 80 L154 143 L172 138 Z" fill="${f[1]}" ${L}/><path d="M86 30 L92 62 L80 56 Z M114 30 L108 62 L120 56 Z" fill="rgba(255,255,255,.16)"/>`
+    :`<path d="M60 40 L86 32 L100 44 L114 32 L140 40 L172 138 L154 143 L136 80 L136 154 L64 154 L64 80 L46 143 L28 138 Z" fill="${f[1]}" ${L}/>`;}
+  return `<svg viewBox="0 0 200 300" role="img" aria-label="Desenho do look">
+  <ellipse cx="100" cy="288" rx="62" ry="7" fill="rgba(0,0,0,.10)"/>
+  <path d="M65 154 L135 154 L139 272 L108 272 L100 186 L92 272 L61 272 Z" fill="${pa}" ${L}/>
+  <rect x="54" y="268" width="40" height="15" rx="7" fill="${pe}" ${L}/><rect x="106" y="268" width="40" height="15" rx="7" fill="${pe}" ${L}/>
+  <path d="M60 40 L86 30 L100 40 L114 30 L140 40 L135 80 L136 155 L64 155 L65 80 Z" fill="${sh}" ${L}/>
+  <path d="${manga}" fill="${sh}" ${L}/>${braco}
+  <path d="M86 30 L100 46 L91 54 Z M114 30 L100 46 L109 54 Z" fill="${sh}" ${L}/><path d="M86 30 L100 46 L91 54 Z" fill="rgba(255,255,255,.18)"/>
+  ${top}
+  <rect x="64" y="148" width="72" height="8" fill="${ci}" ${L}/><rect x="95" y="147" width="10" height="10" rx="2" fill="#c9ccd0" ${L}/>
+  <g transform="translate(${dob?40:39} ${dob?128:137}) rotate(-16)"><rect x="-11" y="-3.5" width="22" height="7" rx="2" fill="${re}" ${L}/><circle r="7" fill="#b9bec4" stroke="rgba(0,0,0,.35)" stroke-width="1"/><circle r="5.2" fill="#fbfbf8"/><path d="M0 0 V-3.6 M0 0 L2.6 1.2" stroke="#1d1d1f" stroke-width="1" stroke-linecap="round"/><circle r=".8" fill="#1d1d1f"/></g>
+  </svg>`;
+}
+const fmt=(d,o)=>d.toLocaleDateString('pt-BR',o);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let frio=false;try{frio=localStorage.getItem('closet-frio')=='1'}catch(e){}
+const hoje=dia0(new Date()),lim=new Date(hoje);lim.setDate(lim.getDate()+60);
+const P=plano(lim);
+let i=P.findIndex(x=>x.data>=hoje);if(i<0)i=P.length-1;
+const iHoje=i;
+const $=id=>document.getElementById(id);
+// ---- trocas do dia (peça indisponível): ficam guardadas neste aparelho
+const LIST={s:CAM,p:CAL,z:PES,f:FRI,c:CIN,r:REL};
+const chave=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+let OV={};try{OV=JSON.parse(localStorage.getItem('closet-troca')||'{}')||{}}catch(e){}
+const salvar=()=>{try{localStorage.setItem('closet-troca',JSON.stringify(OV))}catch(e){}};
+function ef(j){const x=P[j],o=OV[chave(x.data)]||{},y=Object.assign({},x);for(const t in LIST)if(o[t]!=null)y[t]=o[t];if(o.c==null)y.c=cinto(y.p,y.z);if(o.r==null)y.r=y.c;y.o=o;return y}
+function ultima(j,t,v){const w=P[j].data.getDay();for(let a=j-1;a>=0;a--){if(P[a].data.getDay()!=w)continue;const y=ef(a);if(y[t]==v)return y.data}return null}
+const gap=(j,t,v)=>{const d=ultima(j,t,v);return d?Math.round((P[j].data-d)/6048e5):99};
+const valido=y=>okCC(y.s,y.p)&&okCP(y.p,y.z)&&(!frio||okF(y.f,y.s,y.p));
+function trocar(t){
+  const it=ef(i),k=chave(it.data),o=OV[k]=OV[k]||{},x='x'+t;
+  o[x]=o[x]||[];if(!o[x].includes(it[t]))o[x].push(it[t]);
+  const sem=Math.floor(it.k/5),opc=v=>valido(Object.assign({},it,{[t]:v}));
+  let cand=LIST[t].map((_,v)=>v).filter(v=>!o[x].includes(v)&&opc(v));
+  if(!cand.length){o[x]=[it[t]];cand=LIST[t].map((_,v)=>v).filter(v=>v!=it[t]&&opc(v))}
+  if(!cand.length)return;
+  const naSemana=v=>t=='s'&&P.some((y,j)=>j!=i&&Math.floor(y.k/5)==sem&&ef(j).s==v)?50:0;
+  cand.sort((a,b)=>(gap(i,t,b)-naSemana(b))-(gap(i,t,a)-naSemana(a))||a-b);
+  o[t]=cand[0];if(t=='p'||t=='z'){delete o.c;delete o.r}if(t=='c')delete o.r;
+  salvar();mostrar();
+}
+function linha(k,v,cor,t,mud){return `<div class="row"><span class="sw" style="background:${cor}"></span><div><div class="k">${k}${mud?' · trocado':''}</div><div class="v">${v}</div></div><button class="tr" data-t="${t}" aria-label="Trocar ${k.toLowerCase()}">Trocar</button></div>`}
+function mostrar(){
+  const it=ef(i),ehHoje=+it.data==+hoje,f=FRI[it.f],m=t=>it.o[t]!=null;
+  $('tit').textContent=ehHoje?'Look de hoje':(i==iHoje&&it.data>hoje?'Hoje não tem aula':'Look de '+fmt(it.data,{weekday:'long'}));
+  $('sub').textContent=(i==iHoje&&!ehHoje?'Próximo dia de aula: ':'')+cap(fmt(it.data,{weekday:'long',day:'2-digit',month:'2-digit'}));
+  $('fig').innerHTML=figura(it,frio);
+  $('tag').innerHTML=linha('Camisa social',CAM[it.s][0],CAM[it.s][1],'s',m('s'))+(frio?linha('Por cima (frio)',f[0],f[1],'f',m('f')):'')+linha('Calça',CAL[it.p][0],CAL[it.p][1],'p',m('p'))+linha('Cinto',CIN[it.c][0],CIN[it.c][1],'c',m('c'))+linha('Calçado',PES[it.z][0],PES[it.z][1],'z',m('z'))+linha('Relógio',REL[it.r][0],REL[it.r][1],'r',m('r'));
+  const w=fmt(it.data,{weekday:'long'}),antes=ultima(i,'s',it.s);
+  $('tip').innerHTML='<b>Como usar:</b> '+it.det+'<br><span class="k">'+(antes?'A turma de '+w+' viu esta camisa pela última vez em '+fmt(antes,{day:'2-digit',month:'2-digit'})+'.':'Primeira vez desta camisa para a turma de '+w+'.')+'</span>';
+  $('desf').hidden=!['s','p','z','f','c','r'].some(m);
+  $('lista').innerHTML=P.slice(iHoje,iHoje+10).map((_,j)=>ef(iHoje+j)).map((x,j)=>`<li data-i="${iHoje+j}" tabindex="0"${iHoje+j==i?' class="at"':''}><span class="d">${cap(fmt(x.data,{weekday:'short',day:'2-digit',month:'2-digit'}))}</span><span>${CAM[x.s][0]} · ${CAL[x.p][0].toLowerCase()} · ${PES[x.z][0].toLowerCase()}</span><span class="dots"><i style="background:${CAM[x.s][1]}"></i><i style="background:${CAL[x.p][1]}"></i><i style="background:${PES[x.z][1]}"></i></span></li>`).join('');
+  $('frio').classList.toggle('on',frio);$('frio').setAttribute('aria-pressed',frio);
+  $('ant').disabled=i==0;$('prox').disabled=i>=P.length-1;
+}
+$('ant').onclick=()=>{if(i>0){i--;mostrar()}};
+$('prox').onclick=()=>{if(i<P.length-1){i++;mostrar()}};
+$('hoje').onclick=()=>{i=iHoje;mostrar()};
+$('frio').onclick=()=>{frio=!frio;try{localStorage.setItem('closet-frio',frio?'1':'0')}catch(e){}mostrar()};
+$('tag').onclick=e=>{const b=e.target.closest('.tr');if(b)trocar(b.dataset.t)};
+$('desf').onclick=()=>{delete OV[chave(P[i].data)];salvar();mostrar()};
+$('lista').onclick=e=>{const li=e.target.closest('li');if(li){i=+li.dataset.i;mostrar();li.closest('details').open=false}};
+// gavetas: só uma aberta por vez (também em navegadores sem o atributo name)
+document.querySelectorAll('details[name=gav]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[name=gav]').forEach(o=>{if(o!=d)o.open=false})}));
+$('lista').onkeydown=e=>{if(e.key=='Enter')e.target.click()};
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')$('ant').click();if(e.key=='ArrowRight')$('prox').click()});
+mostrar();
+// ---- números do guarda-roupa (recalculados a partir das listas e regras)
+{
+  let a=0,b=0;for(let s=0;s<CAM.length;s++)for(let p=0;p<CAL.length;p++)if(okCC(s,p))for(let z=0;z<PES.length;z++)if(okCP(p,z)){a++;for(let f=0;f<FRI.length;f++)if(okF(f,s,p))b++}
+  const L=plano(new Date(2030,0,1)),vis={};let rep=1e9;
+  L.forEach(x=>{const w=x.data.getDay(),sem=Math.floor(x.k/5),t=w+'|'+x.s+'|'+x.p+'|'+x.z+'|'+(x.voltas%DET.length);if(vis[t]!=null)rep=Math.min(rep,sem-vis[t]);vis[t]=sem});
+  const repTxt=rep>=1e9?'+3 anos':rep>=52?'+'+Math.floor(rep/52)+(rep>=104?' anos':' ano'):rep+' sem.';
+  const S=[[a*DET.length,'looks diferentes, contando o jeito de usar','looks'],[a,'combinações de camisa, calça e calçado','combinações'],[b,'combinações nos dias frios','no frio'],[repTxt,'até uma turma rever o mesmo look','p/ repetir']];
+  $('stats').innerHTML=S.map(x=>`<div class="st"><b data-v="${typeof x[0]=='number'?x[0]:''}">${x[0]}</b><span class="lg">${x[1]}</span><span class="ct">${x[2]}</span></div>`).join('');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.st b[data-v]').forEach(el=>{const v=+el.dataset.v;if(!v)return;const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/900);el.textContent=Math.round(v*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const G=[['Camisas sociais',CAM],['Calças',CAL],['Calçados',PES],['Cintos',CIN],['Relógios',REL],['Dias frios',FRI]];
+  $('gt').innerHTML='Seu guarda-roupa <small>'+G.reduce((n,g)=>n+g[1].length,0)+' peças</small>';
+  $('guarda').innerHTML=G.map(g=>`<div class="gr"><span class="k">${g[0]} (${g[1].length})</span><span class="chips">${g[1].map(x=>`<i title="${x[0]}" style="background:${x[1]}"></i>`).join('')}</span></div>`).join('');
+}
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
